@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connor Shevory — Work Portfolio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d0d0d;color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+  #deck{flex:1;position:relative;overflow:hidden}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:40px 64px;opacity:0;transform:translateX(60px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+  .slide.active{opacity:1;transform:translateX(0);pointer-events:all}
+  .slide.out{opacity:0;transform:translateX(-60px)}
+  .slide-cover{background:linear-gradient(135deg,#0a1628 0%,#0d2040 60%,#0a2a1a 100%)}
+  .slide-toc{background:#0f1923}
+  .slide-about{background:linear-gradient(135deg,#12082a 0%,#0f1923 100%)}
+  .slide-gsk{background:linear-gradient(135deg,#1a0a05 0%,#0f1923 100%)}
+  .slide-teclens{background:linear-gradient(135deg,#051828 0%,#0f1923 100%)}
+  .slide-matlab1{background:linear-gradient(135deg,#0a1a28 0%,#0f1923 100%)}
+  .slide-matlab2{background:#0f1923}
+  .slide-fit1{background:linear-gradient(135deg,#1a1205 0%,#0f1923 100%)}
+  .slide-fit2{background:#0f1923}
+  .slide-campus{background:#0f1923}
+  .accent-teal{color:#1DB885}
+  .accent-blue{color:#3B8EDB}
+  .accent-orange{color:#E8693A}
+  .accent-amber{color:#EFA727}
+  .slide-title{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;opacity:.6}
+  h1{font-size:52px;font-weight:700;line-height:1.1;margin-bottom:16px}
+  h2{font-size:36px;font-weight:700;line-height:1.15;margin-bottom:8px}
+  h3{font-size:20px;font-weight:600;margin-bottom:6px}
+  p{font-size:15px;line-height:1.7;color:#c8d0dc;margin-bottom:10px}
+  .subtitle{font-size:17px;color:#7aa0bf;margin-bottom:20px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 22px}
+  .card-sm{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin:3px}
+  .tag-teal{background:rgba(29,184,133,.15);color:#1DB885;border:1px solid rgba(29,184,133,.3)}
+  .tag-blue{background:rgba(59,142,219,.15);color:#3B8EDB;border:1px solid rgba(59,142,219,.3)}
+  .tag-orange{background:rgba(232,105,58,.15);color:#E8693A;border:1px solid rgba(232,105,58,.3)}
+  .tag-amber{background:rgba(239,167,39,.15);color:#EFA727;border:1px solid rgba(239,167,39,.3)}
+  .contact-line{display:flex;align-items:center;gap:8px;font-size:14px;color:#7aa0bf;margin-top:4px}
+  .dot{width:4px;height:4px;border-radius:50%;background:#1DB885;display:inline-block}
+  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .toc-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:12px 16px}
+  .toc-num{font-size:22px;font-weight:700;color:rgba(255,255,255,.15);min-width:28px}
+  .toc-text{font-size:14px;font-weight:500;color:#c8d0dc}
+  .bullet-item{display:flex;gap:10px;margin-bottom:9px;font-size:14px;color:#c8d0dc;line-height:1.6}
+  .bullet-dot{width:6px;height:6px;border-radius:50%;background:#1DB885;flex-shrink:0;margin-top:7px}
+  .section-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .bar-line{height:2px;width:28px;background:#1DB885;border-radius:2px}
+  .lesson-card{background:rgba(255,255,255,.05);border-left:3px solid #1DB885;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:10px}
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+  .decor-circle{position:absolute;border-radius:50%;opacity:.04;pointer-events:none}
+  .proj-img{width:100%;border-radius:8px;object-fit:contain;display:block}
+  #progress-bar{height:3px;background:rgba(255,255,255,.08)}
+  #progress-fill{height:100%;background:#1DB885;transition:width .4s ease;width:9.09%}
+  #nav{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;background:rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,.07)}
+  #slide-counter{font-size:13px;color:rgba(255,255,255,.45);min-width:60px}
+  .nav-btns{display:flex;gap:10px}
+  button.nav-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;padding:7px 18px;border-radius:6px;font-size:14px;cursor:pointer;transition:background .2s}
+  button.nav-btn:hover{background:rgba(255,255,255,.15)}
+  button.nav-btn:disabled{opacity:.25;cursor:default}
+  #slide-dots{display:flex;gap:6px;align-items:center}
+  .dot-nav{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:background .2s,transform .2s}
+  .dot-nav.active{background:#1DB885;transform:scale(1.4)}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- SLIDE 1: Cover -->
+<div class="slide slide-cover active" id="s0">
+  <div class="decor-circle" style="width:500px;height:500px;background:#1DB885;right:-150px;top:-150px"></div>
+  <div class="decor-circle" style="width:300px;height:300px;background:#3B8EDB;left:-80px;bottom:-80px"></div>
+  <div style="max-width:580px">
+    <div class="slide-title accent-teal">Work Portfolio</div>
+    <h1>Connor<br>Shevory</h1>
+    <div class="subtitle">Mechanical Engineering, Northeastern University<br>B.S. + Minor in Mathematics · Class of 2026</div>
+    <div class="contact-line"><div class="dot"></div>Shevory.c@northeastern.edu</div>
+    <div class="contact-line"><div class="dot"></div>781-513-4743</div>
+    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:6px">
+      <span class="tag tag-teal">Medical Devices</span>
+      <span class="tag tag-blue">MATLAB</span>
+      <span class="tag tag-blue">Optics</span>
+      <span class="tag tag-orange">GMP / Clean Room</span>
+      <span class="tag tag-amber">Design & Fixtures</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: TOC -->
+<div class="slide slide-toc" id="s1">
+  <div class="section-bar"><div class="bar-line"></div><span class="slide-title" style="opacity:.6;margin:0">Overview</span></div>
+  <h2>What's inside</h2>
+  <p>A snapshot of my experiences, projects, and contributions across the life sciences industry.</p>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="toc-num">01</span><span class="toc-text">About Me</span></div>
+    <div class="toc-item"><span class="toc-num">02</span><span class="toc-text">GlaxoSmithKline Co-op</span></div>
+    <div class="toc-item"><span class="toc-num">03</span><span class="toc-text">TECLens Co-op</span></div>
+    <div class="toc-item"><span class="toc-num">04</span><span class="toc-text">MATLAB Optical Model</span></div>
+    <div class="toc-item"><span class="toc-num">05</span><span class="toc-text">FIT Testing Cart</span></div>
+    <div class="toc-item"><span class="toc-num">06</span><span class="toc-text">Campus Involvement</span></div>
+  </div>
+</div>
+
+<!-- SLIDE 3: About Me -->
+<div class="slide slide-about" id="s2">
+  <div class="section-bar"><div class="bar-line"></div><span class="slide-title" style="opacity:.6;margin:0">About Me</span></div>
+  <div class="two-col">
+    <div>
+      <h2>Who I am</h2>
+      <p>I'm a Mechanical Engineering student at Northeastern University, graduating this spring with a B.S. and a minor in Mathematics. My path has been shaped by a passion for applying rigorous engineering principles to real-world problems in the life sciences.</p>
+      <p>Through two co-ops — at <span class="accent-orange">GlaxoSmithKline</span> and <span class="accent-teal">TECLens</span> — I've developed hands-on expertise in GMP manufacturing, optical modeling, and precision fixture design. I bring a builder's mindset: I don't just identify problems, I drive solutions from concept to execution.</p>
+      <p>My goal is a career in <strong>medical device engineering</strong>, where precision and patient impact meet.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <h3 class="accent-teal" style="margin-bottom:12px">Core skills</h3>
+        <div class="skill-grid">
+          <span class="tag tag-teal" style="text-align:center">MATLAB</span>
+          <span class="tag tag-blue" style="text-align:center">Optical Modeling</span>
+          <span class="tag tag-teal" style="text-align:center">GMP / Clean Room</span>
+          <span class="tag tag-blue" style="text-align:center">Fixture Design</span>
+          <span class="tag tag-orange" style="text-align:center">Process Improvement</span>
+          <span class="tag tag-amber" style="text-align:center">Data Integrity</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="accent-blue" style="margin-bottom:8px">Education</h3>
+        <p style="margin:0;font-size:14px"><strong>Northeastern University</strong><br><span style="color:#7aa0bf">B.S. Mechanical Engineering<br>Minor in Mathematics · 2026</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: GSK -->
+<div class="slide slide-gsk" id="s3">
+  <div class="section-bar"><div class="bar-line" style="background:#E8693A"></div><span class="slide-title" style="opacity:.6;margin:0">Co-op · Jan 2024 – Jun 2024</span></div>
+  <div class="two-col">
+    <div>
+      <h2 style="color:#E8693A">GlaxoSmithKline</h2>
+      <div class="subtitle" style="color:#b07060;margin-bottom:18px">Automation Engineering Co-op</div>
+      <div class="bullet-item"><div class="bullet-dot" style="background:#E8693A"></div><div>Supported GMP operations at a vaccine manufacturing facility within strict regulatory and quality frameworks</div></div>
+      <div class="bullet-item"><div class="bullet-dot" style="background:#E8693A"></div><div>Owned oversight of the site-wide Environmental Monitoring System (EMS), ensuring continuous data integrity</div></div>
+      <div class="bullet-item"><div class="bullet-dot" style="background:#E8693A"></div><div>Partnered with manufacturing operators to design and specify equipment tailored to their operational needs</div></div>
+      <div class="bullet-item"><div class="bullet-dot" style="background:#E8693A"></div><div>Led data integrity initiatives to maintain regulatory compliance in an FDA-regulated environment</div></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <h3 style="color:#E8693A;margin-bottom:10px">Skills gained</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="tag tag-orange">ISO-7 Clean Room</span>
+          <span class="tag tag-orange">EMS</span>
+          <span class="tag tag-orange">GMP</span>
+          <span class="tag tag-orange">Data Integrity</span>
+          <span class="tag tag-orange">Regulatory Compliance</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="color:#E8693A;margin-bottom:8px">Key takeaway</h3>
+        <p style="margin:0;font-size:14px;color:#c8d0dc">Learned how large-scale pharmaceutical manufacturing depends on rigorous process controls — and how engineers directly shape operational safety and compliance.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: TECLens -->
+<div class="slide slide-teclens" id="s4">
+  <div class="section-bar"><div class="bar-line"></div><span class="slide-title" style="opacity:.6;margin:0">Co-op · Jul 2025 – Dec 2025</span></div>
+  <div class="two-col">
+    <div>
+      <h2 class="accent-teal">TECLens</h2>
+      <div class="subtitle" style="color:#60a090;margin-bottom:18px">Engineering Co-op · Ophthalmic Medical Device</div>
+      <div class="bullet-item"><div class="bullet-dot"></div><div>Embedded in a small team developing a clinical-stage ophthalmic medical device backed by J&J Innovation</div></div>
+      <div class="bullet-item"><div class="bullet-dot"></div><div>Owned the full assembly workflow for ultrasound transducers, driving quality and repeatability</div></div>
+      <div class="bullet-item"><div class="bullet-dot"></div><div>Designed custom test and assembly fixtures to improve throughput and reduce handling error</div></div>
+      <div class="bullet-item"><div class="bullet-dot"></div><div>Built an optical model of the device in MATLAB, translating raw CCD imaging data into predictive surface intensity distributions</div></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <h3 class="accent-teal" style="margin-bottom:10px">Skills gained</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="tag tag-teal">Optics</span>
+          <span class="tag tag-teal">MATLAB Modeling</span>
+          <span class="tag tag-teal">Fixture Design</span>
+          <span class="tag tag-blue">Ultrasound Assembly</span>
+          <span class="tag tag-blue">Process Development</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="accent-teal" style="margin-bottom:8px">Environment</h3>
+        <p style="margin:0;font-size:14px;color:#c8d0dc">Early-stage startup — every contribution had direct product impact. Wore multiple hats across assembly, design, and computational work.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: MATLAB – Process -->
+<div class="slide slide-matlab1" id="s5">
+  <div class="section-bar"><div class="bar-line" style="background:#3B8EDB"></div><span class="slide-title" style="opacity:.6;margin:0">Project · TECLens</span></div>
+  <div class="two-col">
+    <div>
+      <h2 class="accent-blue">MATLAB Optical Model</h2>
+      <div class="subtitle" style="color:#6090b0;margin-bottom:16px">3D surface reconstruction from CCD camera data</div>
+      <div class="card-sm">
+        <h3 style="font-size:13px;color:#3B8EDB;margin-bottom:5px">Challenge</h3>
+        <p style="margin:0;font-size:13px">Device emits light across a 3D curved surface, but measurement data is only a 2D CCD image. The model needed to bridge that gap accurately.</p>
+      </div>
+      <div class="card-sm">
+        <h3 style="font-size:13px;color:#3B8EDB;margin-bottom:5px">Approach</h3>
+        <p style="margin:0;font-size:13px">Wrote MATLAB scripts to project 2D CCD intensity data onto a 3D model surface. Applied Fresnel equations and Lambertian scattering to derive the true surface intensity distribution.</p>
+      </div>
+      <div class="card-sm">
+        <h3 style="font-size:13px;color:#3B8EDB;margin-bottom:5px">Tools</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">
+          <span class="tag tag-blue" style="font-size:10px">MATLAB</span>
+          <span class="tag tag-blue" style="font-size:10px">Fresnel Equations</span>
+          <span class="tag tag-blue" style="font-size:10px">Radiative Transfer</span>
+          <span class="tag tag-blue" style="font-size:10px">Tikhonov Regularization</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <p style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">CCD camera — false-color intensity image</p>
+        <img id="img1" class="proj-img" style="height:271px" alt="CCD false-color intensity image">
+      </div>
+      <div>
+        <p style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">3D surface model output</p>
+        <img id="img2" class="proj-img" style="height:271px" alt="3D surface model">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: MATLAB – Results -->
+<div class="slide slide-matlab2" id="s6">
+  <div class="section-bar"><div class="bar-line" style="background:#3B8EDB"></div><span class="slide-title" style="opacity:.6;margin:0">Project · Results</span></div>
+  <h2 class="accent-blue" style="margin-bottom:4px">MATLAB Optical Model</h2>
+  <div class="subtitle" style="margin-bottom:18px;color:#6090b0">What it delivered</div>
+  <div class="two-col" style="gap:24px;align-items:start">
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+        <div class="card">
+          <h3 style="font-size:14px;margin-bottom:6px;color:#1DB885">Quality Control</h3>
+          <p style="font-size:13px;margin:0">Compares measured output against expected profiles to catch defects before clinical use.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:14px;margin-bottom:6px;color:#3B8EDB">Predictive Modeling</h3>
+          <p style="font-size:13px;margin:0">Simulates illumination on surfaces of varying geometry and material — enabling design optimization without physical prototypes.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:3px solid #3B8EDB;border-radius:0 8px 8px 0">
+        <p style="margin:0;font-size:13px;color:#c8d0dc">Key challenge: initial model showed high sensitivity to input noise. Addressed with Tikhonov regularization + Laplacian smoothness constraint, dramatically improving stability.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <p style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Transducer — device under test</p>
+        <img id="img3" class="proj-img" style="height:245px" alt="Transducer device photo">
+      </div>
+      <div>
+        <p style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Top-down intensity distribution</p>
+        <img id="img4" class="proj-img" style="height:245px" alt="Top-down intensity plot">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: FIT – Problem & Solution -->
+<div class="slide slide-fit1" id="s7">
+  <div class="section-bar"><div class="bar-line" style="background:#EFA727"></div><span class="slide-title" style="opacity:.6;margin:0">Project · GlaxoSmithKline</span></div>
+  <div class="two-col">
+    <div>
+      <h2 class="accent-amber">FIT Testing Cart</h2>
+      <div class="subtitle" style="color:#a08040;margin-bottom:16px">Solving a clean room safety problem</div>
+      <div class="lesson-card" style="border-left-color:#E24B4A;margin-bottom:10px">
+        <h3 style="font-size:13px;color:#E24B4A;margin-bottom:5px">The problem</h3>
+        <p style="font-size:13px;margin:0">Large, heavy filters secured to wire racks with cable ties — creating safety and contamination risks. Water leaking during testing was reaching clean room floors.</p>
+      </div>
+      <div class="lesson-card" style="border-left-color:#EFA727;margin-bottom:10px">
+        <h3 style="font-size:13px;color:#EFA727;margin-bottom:5px">Proposed solution</h3>
+        <div class="bullet-item" style="margin-bottom:5px"><div class="bullet-dot" style="background:#EFA727"></div><div style="font-size:13px">Mobile polyethylene cart on wheels</div></div>
+        <div class="bullet-item" style="margin-bottom:5px"><div class="bullet-dot" style="background:#EFA727"></div><div style="font-size:13px">Backboard with 4 adjustable-height clamps for varying filter sizes</div></div>
+        <div class="bullet-item" style="margin-bottom:5px"><div class="bullet-dot" style="background:#EFA727"></div><div style="font-size:13px">Snowboard-style straps for secure, quick-release clamping</div></div>
+        <div class="bullet-item" style="margin-bottom:0"><div class="bullet-dot" style="background:#EFA727"></div><div style="font-size:13px">Integrated drip tray to contain all water runoff</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <p style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Filters being tested</p>
+        <img id="img5" class="proj-img" style="height:341px" alt="FIT filters">
+      </div>
+      <div>
+        <p style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Engineering sketch</p>
+        <img id="img6" class="proj-img" style="height:341px" alt="FIT cart design sketch">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: FIT – Lessons -->
+<div class="slide slide-fit2" id="s8">
+  <div class="section-bar"><div class="bar-line" style="background:#EFA727"></div><span class="slide-title" style="opacity:.6;margin:0">Project · Lessons Learned</span></div>
+  <h2 class="accent-amber" style="margin-bottom:4px">FIT Testing Cart</h2>
+  <div class="subtitle" style="margin-bottom:20px;color:#a08040">What this project taught me</div>
+  <div style="max-width:720px">
+    <div class="lesson-card">
+      <h3 style="font-size:14px;margin-bottom:5px;color:#EFA727">Invest early in problem definition</h3>
+      <p style="font-size:13px;margin:0;color:#c8d0dc">Time spent rigorously scoping the problem upfront directly reduces downstream rework, cost overruns, and scope creep.</p>
+    </div>
+    <div class="lesson-card">
+      <h3 style="font-size:14px;margin-bottom:5px;color:#EFA727">Stakeholder communication is a design input</h3>
+      <p style="font-size:13px;margin:0;color:#c8d0dc">Frequent, clear dialogue with operators and fabricators led to a better-fitting final design and stakeholders who felt genuinely heard.</p>
+    </div>
+    <div class="lesson-card">
+      <h3 style="font-size:14px;margin-bottom:5px;color:#EFA727">Rigor compensates for limited iteration</h3>
+      <p style="font-size:13px;margin:0;color:#c8d0dc">When rapid prototyping isn't budget-feasible, thorough design reviews and peer evaluations become the safety net — preventing costly late-stage failures.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: Campus -->
+<div class="slide slide-campus" id="s9">
+  <div class="section-bar"><div class="bar-line"></div><span class="slide-title" style="opacity:.6;margin:0">Campus Involvement</span></div>
+  <div class="two-col">
+    <div>
+      <h2 class="accent-teal">Makerspace<br>Red Vest</h2>
+      <div class="subtitle" style="color:#60a090;margin-bottom:18px">First Year Engineering Learning & Innovation Center (FYELIC)</div>
+      <div class="bullet-item"><div class="bullet-dot"></div><div>Served as a hands-on resource for first-year engineering students — troubleshooting projects, explaining concepts, and building confidence in new makers</div></div>
+      <div class="bullet-item"><div class="bullet-dot"></div><div>Managed daily operations of 3D printers and laser cutters, maintaining equipment uptime and teaching safe, effective machine use</div></div>
+      <div class="bullet-item"><div class="bullet-dot"></div><div>Supported students across a wide range of projects, from early CAD sketches through to physical prototypes</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center">
+      <img id="img7" class="proj-img" style="max-width:220px;border-radius:0;border:none" alt="FYELIC logo">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+        <span class="tag tag-teal">3D Printing</span>
+        <span class="tag tag-teal">Laser Cutting</span>
+        <span class="tag tag-blue">Teaching</span>
+        <span class="tag tag-blue">Prototyping</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: Closing -->
+<div class="slide slide-cover" id="s10">
+  <div class="decor-circle" style="width:400px;height:400px;background:#1DB885;right:-100px;bottom:-100px"></div>
+  <div style="max-width:560px">
+    <div class="slide-title accent-teal">Thank you</div>
+    <h1>Let's connect</h1>
+    <p style="font-size:17px;color:#9ab0c8;margin-bottom:24px">I'm graduating this spring and actively exploring full-time opportunities in medical device engineering. I'd love to talk about where I can contribute.</p>
+    <div class="contact-line" style="font-size:15px;margin-bottom:6px"><div class="dot"></div>Shevory.c@northeastern.edu</div>
+    <div class="contact-line" style="font-size:15px"><div class="dot"></div>781-513-4743</div>
+  </div>
+</div>
+
+</div>
+<div id="progress-bar"><div id="progress-fill"></div></div>
+<div id="nav">
+  <span id="slide-counter">1 / 11</span>
+  <div id="slide-dots"></div>
+  <div class="nav-btns">
+    <button class="nav-btn" id="btn-prev" disabled>← Prev</button>
+    <button class="nav-btn" id="btn-next">Next →</button>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let cur = 0;
+const fill = document.getElementById('progress-fill');
+const counter = document.getElementById('slide-counter');
+const prevBtn = document.getElementById('btn-prev');
+const nextBtn = document.getElementById('btn-next');
+const dotsEl = document.getElementById('slide-dots');
+
+slides.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'dot-nav' + (i===0?' active':'');
+  d.onclick = () => go(i);
+  dotsEl.appendChild(d);
+});
+
+function go(n) {
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('out');
+  setTimeout(() => slides[cur].classList.remove('out'), 400);
+  cur = n;
+  slides[cur].classList.add('active');
+  document.querySelectorAll('.dot-nav').forEach((d,i) => d.classList.toggle('active', i===cur));
+  fill.style.width = ((cur+1)/total*100) + '%';
+  counter.textContent = (cur+1) + ' / ' + total;
+  prevBtn.disabled = cur===0;
+  nextBtn.disabled = cur===total-1;
+}
+
+prevBtn.onclick = () => { if(cur>0) go(cur-1); };
+nextBtn.onclick = () => { if(cur<total-1) go(cur+1); };
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key===' ') nextBtn.click();
+  if(e.key==='ArrowLeft') prevBtn.click();
+});
+
+// Inject images
+const imgs = {
+  img1: "https://i.postimg.cc/564NP7sJ/11.jpg",
+  img2: "https://i.postimg.cc/SJSNZTgs/22.jpg",
+  img3: "https://i.postimg.cc/CzhLvPch/33.jpg",
+  img4: "https://i.postimg.cc/N5sfNJdj/44.jpg",
+  img5: "https://i.postimg.cc/0bk2tWV2/55.jpg",
+  img6: "https://i.postimg.cc/rKVFhnfK/66.jpg",
+  img7: "https://i.postimg.cc/vcYHPq0D/77.jpg"
+};
+Object.entries(imgs).forEach(([id, src]) => {
+  const el = document.getElementById(id);
+  if(el) el.src = src;
+});
+</script>
+</body>
+</html>
